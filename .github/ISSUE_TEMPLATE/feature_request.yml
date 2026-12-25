@@ -1,0 +1,30 @@
+name: Feature Request
+description: Suggest an imaging algorithm, UI improvement, file format, or distro package.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Goal
+      description: What workflow or imaging challenge would this improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the feature, controls, or math you have in mind.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Ingest & Calibration (Stage 1)
+        - Quality & Stacking (Stage 2)
+        - Wavelets, Deconvolution & Cleanup (Stage 3)
+        - Color, RGB Align & Export (Stage 4)
+        - Performance / Native C Kernels
+        - Packaging (Linux / macOS / Windows)
+        - UI / UX / Documentation

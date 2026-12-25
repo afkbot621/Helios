@@ -1,0 +1,52 @@
+name: Bug Report
+description: Report a crash, processing artifact, UI glitch, or packaging issue in Helios.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Briefly describe the bug and what you expected instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Linux (Ubuntu / Debian / Mint / Pop!_OS)
+        - Linux (Fedora / RHEL / openSUSE)
+        - Linux (Arch / Manjaro / EndeavourOS)
+        - Linux (Other)
+        - macOS (Apple Silicon via Rosetta 2)
+        - macOS (Intel x86_64)
+        - Windows 10 / 11 (x64)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Helios Version & Install Method
+      placeholder: "e.g. v0.2.0 (.deb / .dmg / .zip / source)"
+    validations:
+      required: true
+  - type: input
+    id: capture
+    attributes:
+      label: Capture Format / Target (if relevant)
+      placeholder: "e.g. SER v3 8-bit BAYER_GRBG 640x480, Saturn / Jupiter / Moon"
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open capture...
+        2. Switch to Stage...
+        3. Click / adjust...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console Output / Traceback
+      render: shell

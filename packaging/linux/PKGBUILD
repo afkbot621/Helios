@@ -1,0 +1,33 @@
+# Arch Linux / Manjaro / EndeavourOS PKGBUILD for Helios
+pkgname=helios-astro
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="Planetary, lunar, and solar lucky-imaging studio"
+arch=('x86_64')
+url="https://github.com/afkbot621/helios"
+license=('MIT')
+depends=('mesa' 'libxkbcommon' 'libxkbcommon-x11' 'xcb-util-cursor' 'dbus' 'glib2' 'fontconfig' 'libx11')
+source=("Helios-${pkgver}-Linux-x86_64.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+  install -d "$pkgdir/opt/helios" "$pkgdir/usr/bin" \
+    "$pkgdir/usr/share/applications" \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps" \
+    "$pkgdir/usr/share/icons/hicolor/256x256/apps"
+  cp -a "$srcdir/Helios/." "$pkgdir/opt/helios/"
+  chmod 0755 "$pkgdir/opt/helios/helios"
+  ln -s /opt/helios/helios "$pkgdir/usr/bin/helios"
+  cat > "$pkgdir/usr/share/applications/helios.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Helios
+Comment=Planetary, lunar, and solar lucky-imaging studio
+Exec=/usr/bin/helios %F
+Icon=helios
+Categories=Graphics;Science;Astronomy;Photography;
+Terminal=false
+EOF
+  install -m 0644 "$srcdir/Helios/helios.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/helios.svg"
+  install -m 0644 "$srcdir/Helios/helios.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/helios.png"
+}

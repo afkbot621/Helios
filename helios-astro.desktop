@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Helios
+Comment=Planetary, lunar, and solar lucky-imaging astrophotography studio
+Exec=helios
+Icon=helios-astro
+Categories=Graphics;Science;Astronomy;Photography;
+Terminal=false
