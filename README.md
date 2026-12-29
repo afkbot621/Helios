@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/github_banner.png" alt="Helios — Planetary, Lunar & Solar Lucky-Imaging Studio" width="100%" />
+  <img src="docs/images/helios_banner.png" alt="Helios — Planetary, Lunar & Solar Lucky-Imaging Studio" width="100%" />
 </p>
 
 <div align="center">
